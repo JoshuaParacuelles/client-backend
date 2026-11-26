@@ -31,6 +31,10 @@ def rate_limit_hit(_e):
 def ensure_retry_after(response):
     if response.status_code == 429 and "Retry-After" not in response.headers:
         response.headers["Retry-After"] = "60"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 
 
