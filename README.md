@@ -24,7 +24,7 @@ This folder contains the Flask backend for requests, email verification, feedbac
 ## Dependencies
 `app.py` registers email verification and route blueprints. `request.py` remains a compatibility entry point for deployments using `request:app`. The route files use helpers from config, validation, signatures, notifications, rate limits, and Supabase.
 
-Run the feedback table, `issue_subtype` column, and private `feedback-attachments` bucket statements in `../sql.sql` before enabling feedback submissions. Pillow verifies feedback images before upload. The Flask service role performs all writes. Configure `RATELIMIT_STORAGE_URI` with shared Redis in multi-worker or multi-instance deployments so feedback limits are shared.
+Run the feedback table, `issue_subtype` column, and private `feedback-attachments` bucket statements in `migration/sql.sql` before enabling feedback submissions. Pillow verifies feedback images before upload. The Flask service role performs all writes. Configure `RATELIMIT_STORAGE_URI` with shared Redis in multi-worker or multi-instance deployments so feedback limits are shared.
 
 ## Notes
 Python creates `__pycache__/` automatically, and it does not need to be tracked in Git.
